@@ -1,7 +1,8 @@
 {
   "name": "manager-task",
   "integrations": {
-    "capacitor": {}
+    "capacitor": {},
+    "cordova": {}
   },
   "type": "angular-standalone"
 }
