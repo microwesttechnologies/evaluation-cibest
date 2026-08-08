@@ -1,0 +1,7 @@
+{
+  "name": "manager-task",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
