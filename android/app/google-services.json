@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "996585208525",
+    "project_id": "manager-task-app",
+    "storage_bucket": "manager-task-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:996585208525:android:0e3c3d7f455932c2510784",
+        "android_client_info": {
+          "package_name": "com.managertask.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5NpWm0F61jezpc7lVNqcD_4R_KxnGAJo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

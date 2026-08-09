@@ -1,5 +1,6 @@
 {
-    "recommendations": [
-       "Webnative.webnative"
-    ]
+  "recommendations": [
+    "angular.ng-template",
+    "ionic.ionic"
+  ]
 }

@@ -1,0 +1,84 @@
+<ion-header class="app-header">
+  <ion-toolbar color="primary" class="app-toolbar">
+    <div class="app-toolbar-brand">Manager Task</div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding page-content">
+  <div class="page-shell">
+    <div class="page-intro">
+      <h1>Categorías</h1>
+      <p>Agrupa tus tareas para encontrarlas más rápido.</p>
+    </div>
+
+    @if (categories().length === 0) {
+      <div class="empty-state">
+        <h2>Sin categorías</h2>
+        <p>Toca + para crear una categoría o una tarea</p>
+      </div>
+    } @else {
+      <ion-list class="category-list">
+        @for (category of categories(); track category.id) {
+          <ion-item-sliding>
+            <ion-item button detail="false" (click)="openEdit(category)">
+              <ion-label>
+                <h2>{{ category.name }}</h2>
+              </ion-label>
+              <ion-note slot="end">Editar</ion-note>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="primary" (click)="openEdit(category)">
+                <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+              </ion-item-option>
+              <ion-item-option color="danger" (click)="onDelete(category)">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        }
+      </ion-list>
+    }
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="openCreate('categories')">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<ion-modal
+  class="create-sheet-modal"
+  [isOpen]="isCreateOpen()"
+  [initialBreakpoint]="0.78"
+  [breakpoints]="[0, 0.55, 0.78, 0.95]"
+  handleBehavior="cycle"
+  (didDismiss)="closeCreate()"
+>
+  <ng-template>
+    <app-create-sheet
+      [categories]="categories()"
+      [initialTab]="createTab()"
+      (dismiss)="closeCreate()"
+      (saveTask)="onSaveTask($event)"
+      (saveCategory)="onSaveCategory($event)"
+    ></app-create-sheet>
+  </ng-template>
+</ion-modal>
+
+<ion-modal
+  class="edit-sheet-modal"
+  [isOpen]="isEditOpen()"
+  [initialBreakpoint]="0.55"
+  [breakpoints]="[0, 0.4, 0.55, 0.8]"
+  handleBehavior="cycle"
+  (didDismiss)="closeEdit()"
+>
+  <ng-template>
+    <app-category-form
+      [category]="editingCategory()"
+      (dismiss)="closeEdit()"
+      (save)="onSaveCategory($event)"
+    ></app-category-form>
+  </ng-template>
+</ion-modal>

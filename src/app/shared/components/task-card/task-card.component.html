@@ -1,0 +1,74 @@
+<ion-card
+  [button]="true"
+  class="task-card"
+  [class.completed]="task().completed"
+  [attr.data-status]="semaphore()"
+  (click)="onOpenStatusPicker()"
+>
+  <div class="semaphore-bar" [attr.data-status]="semaphore()" aria-hidden="true"></div>
+
+  <ion-card-header>
+    <div class="card-top">
+      <ion-checkbox
+        [checked]="task().completed"
+        (click)="onCheckboxClick($event)"
+        (ionChange)="onToggle($event)"
+        aria-label="Marcar tarea como cerrada"
+      ></ion-checkbox>
+      <div class="card-titles">
+        <div class="title-row">
+          <ion-card-title>{{ task().title }}</ion-card-title>
+          <span class="semaphore-dot" [attr.data-status]="semaphore()" [attr.aria-label]="semaphoreLabel()"></span>
+        </div>
+
+        <div class="meta-row">
+          <ion-chip
+            class="workflow-chip"
+            [attr.data-workflow]="workflowStatus()"
+            (click)="onOpenStatusPicker($event)"
+          >
+            <ion-label>{{ workflowLabel() }}</ion-label>
+          </ion-chip>
+
+          <ion-chip class="status-chip" [attr.data-status]="semaphore()">
+            <ion-label>{{ semaphoreLabel() }}</ion-label>
+          </ion-chip>
+
+          @if (categoryNames().length) {
+            @for (name of categoryNames(); track name) {
+              <ion-chip color="primary" outline="true">
+                <ion-label>{{ name }}</ion-label>
+              </ion-chip>
+            }
+          } @else {
+            <ion-card-subtitle>Sin categoría</ion-card-subtitle>
+          }
+        </div>
+
+        @if (dueText()) {
+          <p class="due-line">
+            <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+            {{ dueText() }}
+          </p>
+        }
+      </div>
+    </div>
+  </ion-card-header>
+
+  @if (task().description) {
+    <ion-card-content>
+      <p [class.completed-text]="task().completed">{{ task().description }}</p>
+    </ion-card-content>
+  }
+
+  <div class="card-actions" (click)="$event.stopPropagation()">
+    <ion-button fill="clear" size="small" (click)="onEdit($event)">
+      <ion-icon slot="start" name="create-outline"></ion-icon>
+      Editar
+    </ion-button>
+    <ion-button fill="clear" size="small" color="danger" (click)="onDelete($event)">
+      <ion-icon slot="start" name="trash-outline"></ion-icon>
+      Eliminar
+    </ion-button>
+  </div>
+</ion-card>

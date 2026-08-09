@@ -1,9 +1,19 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
+const serverUrl = process.env['CAPACITOR_SERVER_URL'];
+
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'manager-task',
-  webDir: 'www'
+  appId: 'com.managertask.app',
+  appName: 'Manager Task',
+  webDir: 'www',
+  ...(serverUrl
+    ? {
+        server: {
+          url: serverUrl,
+          cleartext: true,
+        },
+      }
+    : {}),
 };
 
 export default config;

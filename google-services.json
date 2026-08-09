@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:996585208525:android:0e3c3d7f455932c2510784",
         "android_client_info": {
-          "package_name": "io.ionic.starter"
+          "package_name": "com.managertask.app"
         }
       },
       "oauth_client": [],

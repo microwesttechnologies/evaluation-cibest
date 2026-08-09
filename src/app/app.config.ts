@@ -4,6 +4,7 @@ import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } 
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
 
 import { routes } from './app.routes';
+import { provideCoreInfrastructure } from './core/infrastructure/core.providers';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -11,5 +12,6 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideIonicAngular({ animated: true }),
     provideRouter(routes, withPreloading(PreloadAllModules)),
+    provideCoreInfrastructure(),
   ],
 };

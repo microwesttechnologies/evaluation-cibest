@@ -1,5 +1,5 @@
 {
-  "name": "manager-task",
+  "name": "Manager Task",
   "integrations": {
     "capacitor": {},
     "cordova": {}

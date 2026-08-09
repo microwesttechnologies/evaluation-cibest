@@ -1,0 +1,91 @@
+<ion-header class="app-header">
+  <ion-toolbar color="primary" class="app-toolbar">
+    <div class="app-toolbar-brand">Manager Task</div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding page-content">
+  <div class="page-shell">
+    <div class="page-intro">
+      <h1>Mis tareas</h1>
+      <p>Hola, {{ greetingName() }}. Organiza tu día y mantén el foco.</p>
+    </div>
+
+    <div class="semaphore-legend" aria-label="Leyenda del semáforo">
+      <span><i class="dot green"></i> A tiempo</span>
+      <span><i class="dot yellow"></i> Por vencer</span>
+      <span><i class="dot red"></i> Vencida</span>
+    </div>
+
+    @if (enableTaskFilters()) {
+      <app-task-filter
+        [categories]="categories()"
+        [selectedCategoryId]="selectedCategoryId()"
+        (filterChange)="onFilterChange($event)"
+      ></app-task-filter>
+    }
+
+    @if (filteredTasks().length === 0) {
+      <div class="empty-state">
+        <h2>No hay tareas</h2>
+        <p>Toca + para crear una tarea o una categoría</p>
+      </div>
+    } @else {
+      <div [class]="listClass()">
+        @for (task of filteredTasks(); track task.id) {
+          <app-task-card
+            [task]="task"
+            [categoryNames]="categoryNames(task.categoryIds)"
+            (completedChange)="onToggleComplete($event)"
+            (statusChange)="onStatusChange($event)"
+            (edit)="openEdit($event)"
+            (remove)="onDelete($event)"
+          ></app-task-card>
+        }
+      </div>
+    }
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="animated-fab">
+    <ion-fab-button (click)="openCreate('tasks')">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<ion-modal
+  class="create-sheet-modal"
+  [isOpen]="isCreateOpen()"
+  [initialBreakpoint]="0.78"
+  [breakpoints]="[0, 0.55, 0.78, 0.95]"
+  handleBehavior="cycle"
+  (didDismiss)="closeCreate()"
+>
+  <ng-template>
+    <app-create-sheet
+      [categories]="categories()"
+      [initialTab]="createTab()"
+      (dismiss)="closeCreate()"
+      (saveTask)="onSaveTask($event)"
+      (saveCategory)="onSaveCategory($event)"
+    ></app-create-sheet>
+  </ng-template>
+</ion-modal>
+
+<ion-modal
+  class="edit-sheet-modal"
+  [isOpen]="isEditOpen()"
+  [initialBreakpoint]="0.78"
+  [breakpoints]="[0, 0.55, 0.78, 0.95]"
+  handleBehavior="cycle"
+  (didDismiss)="closeEdit()"
+>
+  <ng-template>
+    <app-task-form
+      [task]="editingTask()"
+      [categories]="categories()"
+      (dismiss)="closeEdit()"
+      (save)="onSaveTask($event)"
+    ></app-task-form>
+  </ng-template>
+</ion-modal>

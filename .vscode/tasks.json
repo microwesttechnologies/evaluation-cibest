@@ -1,0 +1,131 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ng: serve-debug",
+      "type": "shell",
+      "command": "try { $r = Invoke-WebRequest 'http://127.0.0.1:4200' -UseBasicParsing -TimeoutSec 2; if ($r.StatusCode -eq 200) { Write-Host 'ng serve ya esta activo en :4200'; Write-Host 'Local: http://localhost:4200/'; exit 0 } } catch {}; npx ng serve --host 0.0.0.0 --port 4200 --configuration development",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "(Local:|Application bundle generation complete)"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "cap: sync-emulador-livereload",
+      "type": "shell",
+      "command": "adb -s emulator-5554 reverse tcp:4200 tcp:4200; $env:CAPACITOR_SERVER_URL='http://localhost:4200'; npx cap sync android",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "cap: sync-celular-livereload",
+      "type": "shell",
+      "command": "adb -s 091923733I002892 reverse tcp:4200 tcp:4200; $env:CAPACITOR_SERVER_URL='http://localhost:4200'; npx cap sync android",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "cap: run-emulador",
+      "type": "shell",
+      "command": "$jdk = Get-ChildItem 'C:\\Program Files\\Microsoft\\jdk-21*' -Directory | Select-Object -First 1; $env:JAVA_HOME = $jdk.FullName; $env:Path = $env:JAVA_HOME + '\\bin;' + $env:Path; adb -s emulator-5554 reverse tcp:4200 tcp:4200; $env:CAPACITOR_SERVER_URL='http://localhost:4200'; npx cap run android --target emulator-5554 --no-sync",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "cap: run-celular",
+      "type": "shell",
+      "command": "$jdk = Get-ChildItem 'C:\\Program Files\\Microsoft\\jdk-21*' -Directory | Select-Object -First 1; $env:JAVA_HOME = $jdk.FullName; $env:Path = $env:JAVA_HOME + '\\bin;' + $env:Path; adb -s 091923733I002892 reverse tcp:4200 tcp:4200; $env:CAPACITOR_SERVER_URL='http://localhost:4200'; npx cap run android --target 091923733I002892 --no-sync",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "adb: forward-webview-emulador",
+      "type": "shell",
+      "command": "$ErrorActionPreference='Stop'; $device='emulator-5554'; $pkg='com.managertask.app'; $installed = adb -s $device shell pm path $pkg 2>$null; if (-not $installed) { throw 'Manager Task no esta instalada en el emulador.' }; adb -s $device shell am start -n ($pkg + '/.MainActivity') | Out-Null; Start-Sleep -Seconds 3; $appPid = (adb -s $device shell pidof $pkg | Out-String).Trim(); if (-not $appPid) { throw 'No se pudo iniciar Manager Task en el emulador.' }; adb -s $device forward --remove tcp:9223 2>$null; adb -s $device forward tcp:9223 ('localabstract:webview_devtools_remote_' + $appPid); Write-Host ('Forward OK pid=' + $appPid + ' puerto=9223')",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "label": "adb: forward-webview-celular",
+      "type": "shell",
+      "command": "$ErrorActionPreference='Stop'; $device='091923733I002892'; $pkg='com.managertask.app'; $installed = adb -s $device shell pm path $pkg 2>$null; if (-not $installed) { throw 'Manager Task no esta instalada en el celular.' }; adb -s $device reverse tcp:4200 tcp:4200 | Out-Null; adb -s $device shell am start -n ($pkg + '/.MainActivity') | Out-Null; Start-Sleep -Seconds 3; $appPid = (adb -s $device shell pidof $pkg | Out-String).Trim(); if (-not $appPid) { throw 'No se pudo iniciar Manager Task en el celular.' }; adb -s $device forward --remove tcp:9222 2>$null; adb -s $device forward tcp:9222 ('localabstract:webview_devtools_remote_' + $appPid); Write-Host ('Forward OK pid=' + $appPid + ' puerto=9222')",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "label": "debug: preparar-emulador",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "ng: serve-debug",
+        "cap: sync-emulador-livereload",
+        "cap: run-emulador",
+        "adb: forward-webview-emulador"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "debug: preparar-celular",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "ng: serve-debug",
+        "cap: sync-celular-livereload",
+        "cap: run-celular",
+        "adb: forward-webview-celular"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

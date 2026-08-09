@@ -1,0 +1,22 @@
+<div class="filter-row">
+  <ion-icon name="funnel-outline" aria-hidden="true"></ion-icon>
+  <div class="chips">
+    <ion-chip
+      [color]="selectedCategoryId() === 'all' ? 'primary' : 'medium'"
+      [outline]="selectedCategoryId() !== 'all'"
+      (click)="select('all')"
+    >
+      <ion-label>Toda</ion-label>
+    </ion-chip>
+
+    @for (category of categories(); track category.id) {
+      <ion-chip
+        [color]="selectedCategoryId() === category.id ? 'primary' : 'medium'"
+        [outline]="selectedCategoryId() !== category.id"
+        (click)="select(category.id)"
+      >
+        <ion-label>{{ category.name }}</ion-label>
+      </ion-chip>
+    }
+  </div>
+</div>

@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, effect, input, output, signal } from '@angular/core';
 import {
   IonButton,
   IonIcon,
@@ -16,27 +9,21 @@ import {
 import { addIcons } from 'ionicons';
 import { closeOutline } from 'ionicons/icons';
 
-import { panelSwap } from '../../animations/ui.animations';
-import { Category } from '../../../features/categories/models/category.model';
+import { CategoryFormComponent } from '../category-form/category-form.component';
 import {
-  CategoryFormComponent,
+  Category,
   CategoryFormValue,
-} from '../../../features/categories/components/category-form/category-form.component';
-import {
-  TaskFormComponent,
-  TaskFormValue,
-} from '../../../features/task/components/task-form/task-form.component';
+} from '../../../core/domain/models/category.model';
+import { TaskFormComponent } from '../task-form/task-form.component';
+import { TaskFormValue } from '../../../core/domain/models/task.model';
+import { CreateSheetTab } from '../../models/create-sheet.model';
 
 addIcons({ closeOutline });
-
-export type CreateSheetTab = 'tasks' | 'categories';
 
 @Component({
   selector: 'app-create-sheet',
   templateUrl: './create-sheet.component.html',
   styleUrls: ['./create-sheet.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [panelSwap],
   imports: [
     IonButton,
     IonIcon,

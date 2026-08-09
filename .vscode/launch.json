@@ -1,0 +1,66 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "attach",
+      "name": "Debug en emulador",
+      "preLaunchTask": "debug: preparar-emulador",
+      "port": 9223,
+      "address": "localhost",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true,
+      "timeout": 60000,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ],
+      "sourceMapPathOverrides": {
+        "webpack:///./*": "${webRoot}/*",
+        "webpack:///src/*": "${webRoot}/src/*",
+        "webpack:///*": "*",
+        "ng:///*": "${webRoot}/*",
+        "src/*": "${webRoot}/src/*",
+        "/src/*": "${webRoot}/src/*",
+        "https://localhost/src/*": "${webRoot}/src/*",
+        "http://localhost:4200/src/*": "${webRoot}/src/*",
+        "*://*/src/*": "${webRoot}/src/*"
+      }
+    },
+    {
+      "type": "chrome",
+      "request": "attach",
+      "name": "Debug en celular",
+      "preLaunchTask": "debug: preparar-celular",
+      "port": 9222,
+      "address": "localhost",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true,
+      "timeout": 60000,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ],
+      "sourceMapPathOverrides": {
+        "webpack:///./*": "${webRoot}/*",
+        "webpack:///src/*": "${webRoot}/src/*",
+        "webpack:///*": "*",
+        "ng:///*": "${webRoot}/*",
+        "src/*": "${webRoot}/src/*",
+        "/src/*": "${webRoot}/src/*",
+        "https://localhost/src/*": "${webRoot}/src/*",
+        "http://localhost:4200/src/*": "${webRoot}/src/*",
+        "*://*/src/*": "${webRoot}/src/*"
+      }
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Debug Web (Chrome)",
+      "preLaunchTask": "ng: serve-debug",
+      "url": "http://localhost:4200/",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true
+    }
+  ]
+}
