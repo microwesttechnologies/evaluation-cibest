@@ -1,0 +1,48 @@
+@if (!embedded()) {
+  <div class="sheet-form">
+    <div class="sheet-form-header">
+      <h2>{{ isEdit ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+      <ion-button fill="clear" color="medium" class="close-btn" (click)="onDismiss()" aria-label="Cerrar">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="form-panel sheet-form-body">
+      <div class="field-group">
+        <label class="field-label" for="category-name">Nombre</label>
+        <ion-input
+          id="category-name"
+          class="field-control"
+          fill="outline"
+          placeholder="Ej. Trabajo, Personal"
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event)"
+          required
+        ></ion-input>
+      </div>
+
+      <ion-button expand="block" class="save-btn" [disabled]="!canSave" (click)="onSave()">
+        {{ isEdit ? 'Guardar cambios' : 'Crear categoría' }}
+      </ion-button>
+    </div>
+  </div>
+} @else {
+  <div class="form-panel embedded">
+    <div class="field-group">
+      <label class="field-label" for="category-name-embedded">Nombre</label>
+      <ion-input
+        id="category-name-embedded"
+        class="field-control"
+        fill="outline"
+        placeholder="Ej. Trabajo, Personal"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+        required
+      ></ion-input>
+    </div>
+
+    <ion-button expand="block" class="save-btn" [disabled]="!canSave" (click)="onSave()">
+      Crear categoría
+    </ion-button>
+  </div>
+}

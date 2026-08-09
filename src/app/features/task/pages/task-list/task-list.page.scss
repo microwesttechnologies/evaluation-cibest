@@ -1,0 +1,118 @@
+.page-content {
+  --padding-bottom: 120px;
+}
+
+.page-intro {
+  margin-bottom: 12px;
+}
+
+.page-intro h1 {
+  margin: 0;
+  font-family: var(--app-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ion-color-tertiary);
+}
+
+.page-intro p {
+  margin: 6px 0 0;
+  font-family: var(--app-font-body);
+  color: var(--ion-color-medium-shade);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.semaphore-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(var(--ion-color-primary-rgb), 0.06);
+  font-family: var(--app-font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ion-color-medium-shade);
+}
+
+.semaphore-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.semaphore-legend .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.semaphore-legend .dot.green {
+  background: #22a06b;
+}
+
+.semaphore-legend .dot.yellow {
+  background: #e2a100;
+}
+
+.semaphore-legend .dot.red {
+  background: #d94a4a;
+}
+
+.empty-state {
+  margin-top: 48px;
+  text-align: center;
+  padding: 28px 18px;
+  border-radius: 18px;
+  background: rgba(var(--ion-color-primary-rgb), 0.06);
+}
+
+.empty-state h2 {
+  margin: 0 0 8px;
+  font-family: var(--app-font-display);
+  color: var(--ion-color-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.empty-state p {
+  margin: 0;
+  font-family: var(--app-font-body);
+  color: var(--ion-color-medium-shade);
+}
+
+ion-fab-button {
+  --box-shadow: 0 10px 22px rgba(15, 76, 129, 0.3);
+}
+
+.task-list.compact {
+  display: grid;
+  gap: 8px;
+}
+
+.task-list.compact ::ng-deep app-task-card ion-card {
+  margin: 0;
+}
+
+.task-list.compact ::ng-deep app-task-card ion-card-content {
+  padding-top: 4px;
+  padding-bottom: 10px;
+}
+
+.empty-state {
+  animation: emptyPulse 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes emptyPulse {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

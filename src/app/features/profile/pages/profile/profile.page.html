@@ -1,0 +1,189 @@
+<ion-header class="app-header">
+  <ion-toolbar color="primary" class="app-toolbar">
+    <div class="app-toolbar-brand">Manager Task</div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding page-content">
+  <div class="page-shell" @pageEnter>
+    <div class="page-intro">
+      <h1>Gestión de perfil</h1>
+      <p>Administra tu cuenta, seguridad y preferencias.</p>
+    </div>
+
+    <section class="profile-section">
+      <h2>Cuenta</h2>
+      <p class="section-copy">{{ accountLabel() }}</p>
+      <p class="section-meta">{{ user()?.email }}</p>
+      @if (profile().phone) {
+        <p class="section-meta">Tel: {{ profile().phone }}</p>
+      }
+      @if (profile().jobTitle) {
+        <p class="section-meta">{{ profile().jobTitle }}</p>
+      }
+    </section>
+
+    <section class="profile-section">
+      <h2>Datos personales</h2>
+      <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()">
+        <ion-list lines="none" class="profile-list">
+          <ion-item class="profile-item">
+            <ion-input
+              label="Nombre completo"
+              labelPlacement="stacked"
+              formControlName="displayName"
+            ></ion-input>
+          </ion-item>
+          <ion-item class="profile-item">
+            <ion-input
+              label="Teléfono"
+              labelPlacement="stacked"
+              type="tel"
+              formControlName="phone"
+            ></ion-input>
+          </ion-item>
+          <ion-item class="profile-item">
+            <ion-input
+              label="Cargo / rol"
+              labelPlacement="stacked"
+              formControlName="jobTitle"
+            ></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <ion-button expand="block" type="submit" [disabled]="saving()">
+          @if (saving()) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            Guardar perfil
+          }
+        </ion-button>
+      </form>
+    </section>
+
+    <section class="profile-section">
+      <h2>Seguridad</h2>
+      <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()">
+        <ion-list lines="none" class="profile-list">
+          <ion-item class="profile-item">
+            <ion-input
+              label="Contraseña actual"
+              labelPlacement="stacked"
+              type="password"
+              autocomplete="current-password"
+              formControlName="currentPassword"
+            ></ion-input>
+          </ion-item>
+          <ion-item class="profile-item">
+            <ion-input
+              label="Nueva contraseña"
+              labelPlacement="stacked"
+              type="password"
+              autocomplete="new-password"
+              formControlName="newPassword"
+            ></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <ion-button expand="block" type="submit" [disabled]="changingPassword()">
+          @if (changingPassword()) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            Actualizar contraseña
+          }
+        </ion-button>
+      </form>
+
+      <ion-button expand="block" fill="outline" (click)="onResetPassword()">
+        Enviar enlace de recuperación
+      </ion-button>
+    </section>
+
+    <section class="profile-section">
+      <h2>Notificaciones</h2>
+      <ion-list lines="none" class="profile-list">
+        <ion-item class="profile-item">
+          <ion-toggle
+            [checked]="preferences().pushEnabled"
+            (ionChange)="onToggle('pushEnabled', $event.detail.checked)"
+          >
+            Push en el dispositivo
+          </ion-toggle>
+        </ion-item>
+        <ion-item class="profile-item">
+          <ion-toggle
+            [checked]="preferences().emailAlertsEnabled"
+            (ionChange)="onToggle('emailAlertsEnabled', $event.detail.checked)"
+          >
+            Alertas por correo
+          </ion-toggle>
+        </ion-item>
+        <ion-item class="profile-item">
+          <ion-toggle
+            [checked]="preferences().dueRemindersEnabled"
+            (ionChange)="onToggle('dueRemindersEnabled', $event.detail.checked)"
+          >
+            Recordatorios de vencimiento
+          </ion-toggle>
+        </ion-item>
+      </ion-list>
+      <ion-note>
+        Con recordatorios activos, la app programa avisos push al faltar 1 día,
+        30 minutos y 15 minutos. Al faltar 30 minutos y al vencer también
+        envía correo. La primera vez el correo puede pedir confirmación.
+      </ion-note>
+    </section>
+
+    <section class="profile-section">
+      <h2>Preferencias de la app</h2>
+      <ion-list lines="none" class="profile-list">
+        <ion-item class="profile-item">
+          <ion-toggle
+            [checked]="preferences().showCompletedTasks"
+            (ionChange)="onToggle('showCompletedTasks', $event.detail.checked)"
+          >
+            Mostrar tareas completadas
+          </ion-toggle>
+        </ion-item>
+        <ion-item class="profile-item">
+          <ion-toggle
+            [checked]="preferences().compactList"
+            (ionChange)="onToggle('compactList', $event.detail.checked)"
+          >
+            Lista compacta
+          </ion-toggle>
+        </ion-item>
+      </ion-list>
+      <ion-note>
+        Las preferencias y datos extendidos se guardan en el dispositivo por
+        usuario.
+      </ion-note>
+    </section>
+
+    <section class="profile-section">
+      <h2>Feature flag</h2>
+      <p class="section-copy">
+        Filtros de tareas:
+        <strong>{{ filtersEnabled() ? 'activos' : 'ocultos' }}</strong>
+      </p>
+      <ion-button expand="block" fill="outline" (click)="onRefreshRemoteConfig()">
+        Actualizar Remote Config
+      </ion-button>
+    </section>
+
+    <ion-button
+      expand="block"
+      color="danger"
+      fill="outline"
+      class="logout-button"
+      [disabled]="loggingOut()"
+      (click)="onLogout()"
+    >
+      @if (loggingOut()) {
+        <ion-spinner name="crescent"></ion-spinner>
+      } @else {
+        Cerrar sesión
+      }
+    </ion-button>
+  </div>
+</ion-content>

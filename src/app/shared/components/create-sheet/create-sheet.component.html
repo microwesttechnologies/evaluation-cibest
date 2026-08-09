@@ -1,0 +1,42 @@
+<div class="create-sheet">
+  <div class="sheet-top">
+    <div class="sheet-heading">
+      <p class="eyebrow">Nuevo</p>
+      <h2>Crear</h2>
+    </div>
+    <ion-button fill="clear" color="medium" class="close-btn" (click)="onDismiss()" aria-label="Cerrar">
+      <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <ion-segment
+    mode="ios"
+    class="sheet-tabs"
+    [value]="activeTab()"
+    (ionChange)="onTabChange($event)"
+  >
+    <ion-segment-button value="tasks">
+      <ion-label>Tareas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="categories">
+      <ion-label>Categorías</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div class="sheet-body" [@panelSwap]="activeTab()">
+    @if (activeTab() === 'tasks') {
+      <app-task-form
+        [embedded]="true"
+        [categories]="categories()"
+        (dismiss)="onDismiss()"
+        (save)="onSaveTask($event)"
+      ></app-task-form>
+    } @else {
+      <app-category-form
+        [embedded]="true"
+        (dismiss)="onDismiss()"
+        (save)="onSaveCategory($event)"
+      ></app-category-form>
+    }
+  </div>
+</div>

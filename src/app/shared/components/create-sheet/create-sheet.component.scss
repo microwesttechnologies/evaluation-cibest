@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.create-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 20px 24px;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 28%);
+}
+
+.sheet-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--app-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ion-color-primary);
+}
+
+.sheet-heading h2 {
+  margin: 4px 0 0;
+  font-family: var(--app-font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ion-color-tertiary);
+}
+
+.close-btn {
+  margin: 0;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+.sheet-tabs {
+  margin-bottom: 18px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(var(--ion-color-primary-rgb), 0.08);
+}
+
+.sheet-tabs ion-segment-button {
+  --indicator-color: #ffffff;
+  --color: var(--ion-color-medium-shade);
+  --color-checked: var(--ion-color-primary);
+  min-height: 40px;
+  font-family: var(--app-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}

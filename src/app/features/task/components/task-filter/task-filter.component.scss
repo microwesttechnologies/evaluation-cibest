@@ -1,0 +1,23 @@
+.filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0 12px;
+}
+
+.filter-row > ion-icon {
+  margin-top: 8px;
+  color: var(--ion-color-primary);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+ion-chip {
+  margin: 0;
+}

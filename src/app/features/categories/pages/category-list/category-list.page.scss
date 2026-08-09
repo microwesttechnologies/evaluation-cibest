@@ -1,0 +1,64 @@
+.page-content {
+  --padding-bottom: 120px;
+}
+
+.page-intro {
+  margin-bottom: 16px;
+}
+
+.page-intro h1 {
+  margin: 0;
+  font-family: var(--app-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ion-color-tertiary);
+}
+
+.page-intro p {
+  margin: 6px 0 0;
+  font-family: var(--app-font-body);
+  color: var(--ion-color-medium-shade);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.empty-state {
+  margin-top: 48px;
+  text-align: center;
+  padding: 28px 18px;
+  border-radius: 18px;
+  background: rgba(var(--ion-color-primary-rgb), 0.06);
+}
+
+.empty-state h2 {
+  margin: 0 0 8px;
+  font-family: var(--app-font-display);
+  color: var(--ion-color-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.empty-state p {
+  margin: 0;
+  font-family: var(--app-font-body);
+  color: var(--ion-color-medium-shade);
+}
+
+.category-list {
+  background: transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 76, 129, 0.08);
+}
+
+.category-list ion-item h2 {
+  font-family: var(--app-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ion-color-dark);
+}
+
+ion-fab-button {
+  --box-shadow: 0 10px 22px rgba(15, 76, 129, 0.3);
+}

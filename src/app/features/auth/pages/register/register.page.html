@@ -1,0 +1,95 @@
+<div class="auth-page">
+  <ion-content [fullscreen]="true">
+    <div class="auth-stage">
+      <div class="auth-atmosphere" aria-hidden="true">
+        <span class="auth-orb auth-orb--a"></span>
+        <span class="auth-orb auth-orb--b"></span>
+      </div>
+
+      <header class="auth-hero">
+        <h1 class="auth-brand">Manager Task</h1>
+        <p class="auth-tagline">Crea tu espacio para tareas, categorías y perfil.</p>
+      </header>
+
+      <section class="auth-panel">
+        <p class="auth-kicker">Registro</p>
+        <h2 class="auth-title">Crea tu cuenta</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <ion-list lines="none" class="auth-list">
+            <ion-item class="auth-item">
+              <ion-input
+                label="Nombre completo"
+                labelPlacement="stacked"
+                type="text"
+                autocomplete="name"
+                formControlName="displayName"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item class="auth-item">
+              <ion-input
+                label="Teléfono (opcional)"
+                labelPlacement="stacked"
+                type="tel"
+                autocomplete="tel"
+                formControlName="phone"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item class="auth-item">
+              <ion-input
+                label="Cargo / rol (opcional)"
+                labelPlacement="stacked"
+                type="text"
+                formControlName="jobTitle"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item class="auth-item">
+              <ion-input
+                label="Correo"
+                labelPlacement="stacked"
+                type="email"
+                autocomplete="email"
+                formControlName="email"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item class="auth-item">
+              <ion-input
+                label="Contraseña"
+                labelPlacement="stacked"
+                type="password"
+                autocomplete="new-password"
+                formControlName="password"
+              ></ion-input>
+            </ion-item>
+          </ion-list>
+
+          @if (error()) {
+            <p class="auth-error">{{ error() }}</p>
+          }
+
+          <ion-button
+            class="auth-submit"
+            expand="block"
+            type="submit"
+            [disabled]="loading()"
+          >
+            @if (loading()) {
+              <ion-spinner name="crescent"></ion-spinner>
+            } @else {
+              Registrarme
+            }
+          </ion-button>
+        </form>
+
+        <p class="auth-switch">
+          ¿Ya tienes cuenta?
+          <a routerLink="/login">Inicia sesión</a>
+        </p>
+      </section>
+    </div>
+  </ion-content>
+</div>

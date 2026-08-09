@@ -1,0 +1,76 @@
+<div class="auth-page">
+  <ion-content [fullscreen]="true">
+    <div class="auth-stage">
+      <div class="auth-atmosphere" aria-hidden="true">
+        <span class="auth-orb auth-orb--a"></span>
+        <span class="auth-orb auth-orb--b"></span>
+      </div>
+
+      <header class="auth-hero">
+        <h1 class="auth-brand">Manager Task</h1>
+        <p class="auth-tagline">Organiza tu día con claridad y ritmo.</p>
+      </header>
+
+      <section class="auth-panel">
+        <p class="auth-kicker">Acceso</p>
+        <h2 class="auth-title">Inicia sesión</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <ion-list lines="none" class="auth-list">
+            <ion-item class="auth-item">
+              <ion-input
+                label="Correo"
+                labelPlacement="stacked"
+                type="email"
+                autocomplete="email"
+                formControlName="email"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item class="auth-item">
+              <ion-input
+                label="Contraseña"
+                labelPlacement="stacked"
+                type="password"
+                autocomplete="current-password"
+                formControlName="password"
+              ></ion-input>
+            </ion-item>
+          </ion-list>
+
+          @if (error()) {
+            <p class="auth-error">{{ error() }}</p>
+          }
+
+          <ion-button
+            class="auth-submit"
+            expand="block"
+            type="submit"
+            [disabled]="loading()"
+          >
+            @if (loading()) {
+              <ion-spinner name="crescent"></ion-spinner>
+            } @else {
+              Entrar
+            }
+          </ion-button>
+
+          <ion-button
+            class="auth-link-btn"
+            expand="block"
+            fill="clear"
+            type="button"
+            (click)="onResetPassword()"
+          >
+            Olvidé mi contraseña
+          </ion-button>
+        </form>
+
+        <p class="auth-switch">
+          ¿No tienes cuenta?
+          <a routerLink="/register">Regístrate</a>
+        </p>
+      </section>
+    </div>
+  </ion-content>
+</div>

@@ -1,0 +1,182 @@
+@if (!embedded()) {
+  <div class="sheet-form">
+    <div class="sheet-form-header">
+      <h2>{{ isEdit ? 'Editar tarea' : 'Nueva tarea' }}</h2>
+      <ion-button fill="clear" color="medium" class="close-btn" (click)="onDismiss()" aria-label="Cerrar">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="form-panel sheet-form-body">
+      <div class="field-group">
+        <label class="field-label" for="task-title">Título</label>
+        <ion-input
+          id="task-title"
+          class="field-control"
+          fill="outline"
+          placeholder="¿Qué necesitas hacer?"
+          [ngModel]="title()"
+          (ngModelChange)="title.set($event)"
+          required
+        ></ion-input>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="task-description">Descripción</label>
+        <ion-textarea
+          id="task-description"
+          class="field-control"
+          fill="outline"
+          placeholder="Agrega un detalle opcional"
+          rows="3"
+          autoGrow="true"
+          [ngModel]="description()"
+          (ngModelChange)="description.set($event)"
+        ></ion-textarea>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Fecha y hora de vencimiento</span>
+        <div class="datetime-field">
+          <ion-datetime-button datetime="due-datetime-edit"></ion-datetime-button>
+        </div>
+        @if (dueLabel) {
+          <p class="due-selected">{{ dueLabel }}</p>
+        }
+        <p class="field-hint">Define cuándo vence para activar el semáforo de la tarea.</p>
+      </div>
+
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime
+            id="due-datetime-edit"
+            presentation="date-time"
+            locale="es-ES"
+            hourCycle="h12"
+            [showDefaultButtons]="true"
+            [showClearButton]="true"
+            doneText="Listo"
+            cancelText="Cancelar"
+            clearText="Limpiar"
+            [value]="dueIso() || undefined"
+            (ionChange)="onDueChange($event)"
+          ></ion-datetime>
+        </ng-template>
+      </ion-modal>
+
+      <div class="field-group">
+        <span class="field-label">Categorías</span>
+        <p class="field-hint">Puedes seleccionar varias</p>
+        <div class="category-picker">
+          <ion-chip
+            [class.active]="isCategorySelected('')"
+            (click)="toggleCategory('')"
+          >
+            <ion-label>Sin categoría</ion-label>
+          </ion-chip>
+          @for (category of categories(); track category.id) {
+            <ion-chip
+              [class.active]="isCategorySelected(category.id)"
+              (click)="toggleCategory(category.id)"
+            >
+              <ion-label>{{ category.name }}</ion-label>
+            </ion-chip>
+          }
+        </div>
+        @if (categories().length === 0) {
+          <p class="field-hint">Aún no tienes categorías. Puedes crear una en la otra pestaña.</p>
+        }
+      </div>
+
+      <ion-button expand="block" class="save-btn" [disabled]="!canSave" (click)="onSave()">
+        {{ isEdit ? 'Guardar cambios' : 'Crear tarea' }}
+      </ion-button>
+    </div>
+  </div>
+} @else {
+  <div class="form-panel embedded">
+    <div class="field-group">
+      <label class="field-label" for="task-title-embedded">Título</label>
+      <ion-input
+        id="task-title-embedded"
+        class="field-control"
+        fill="outline"
+        placeholder="¿Qué necesitas hacer?"
+        [ngModel]="title()"
+        (ngModelChange)="title.set($event)"
+        required
+      ></ion-input>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="task-description-embedded">Descripción</label>
+      <ion-textarea
+        id="task-description-embedded"
+        class="field-control"
+        fill="outline"
+        placeholder="Agrega un detalle opcional"
+        rows="3"
+        autoGrow="true"
+        [ngModel]="description()"
+        (ngModelChange)="description.set($event)"
+      ></ion-textarea>
+    </div>
+
+    <div class="field-group">
+      <span class="field-label">Fecha y hora de vencimiento</span>
+      <div class="datetime-field">
+        <ion-datetime-button datetime="due-datetime-create"></ion-datetime-button>
+      </div>
+      @if (dueLabel) {
+        <p class="due-selected">{{ dueLabel }}</p>
+      }
+      <p class="field-hint">Verde: a tiempo · Amarillo: &lt; 24h · Rojo: vencida</p>
+    </div>
+
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime
+          id="due-datetime-create"
+          presentation="date-time"
+          locale="es-ES"
+          hourCycle="h12"
+          [showDefaultButtons]="true"
+          [showClearButton]="true"
+          doneText="Listo"
+          cancelText="Cancelar"
+          clearText="Limpiar"
+          [value]="dueIso() || undefined"
+          (ionChange)="onDueChange($event)"
+        ></ion-datetime>
+      </ng-template>
+    </ion-modal>
+
+    <div class="field-group">
+      <span class="field-label">Categorías</span>
+      <p class="field-hint">Puedes seleccionar varias</p>
+      <div class="category-picker">
+        <ion-chip
+          [class.active]="isCategorySelected('')"
+          (click)="toggleCategory('')"
+        >
+          <ion-label>Sin categoría</ion-label>
+        </ion-chip>
+        @for (category of categories(); track category.id) {
+          <ion-chip
+            [class.active]="isCategorySelected(category.id)"
+            (click)="toggleCategory(category.id)"
+          >
+            <ion-label>{{ category.name }}</ion-label>
+          </ion-chip>
+        }
+      </div>
+      @if (categories().length === 0) {
+        <p class="field-hint">Aún no tienes categorías. Cambia a la pestaña Categorías para crear una.</p>
+      }
+    </div>
+
+    <ion-button expand="block" class="save-btn" [disabled]="!canSave" (click)="onSave()">
+      Crear tarea
+    </ion-button>
+  </div>
+}
