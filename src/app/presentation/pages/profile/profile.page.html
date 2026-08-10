@@ -160,24 +160,34 @@
       </ion-note>
     </section>
 
-    <section class="profile-section">
+    <section class="profile-section" hidden>
       <h2>Feature flag</h2>
-      <ion-list lines="none" class="profile-list">
-        <ion-item class="profile-item">
-          <ion-toggle
-            [checked]="filtersEnabled()"
-            (ionChange)="onToggleFeatureFlag($event.detail.checked)"
-          >
-            Filtros de tareas
-          </ion-toggle>
-        </ion-item>
-      </ion-list>
       <p class="section-copy">
-        Estado:
-        <strong>{{ filtersEnabled() ? 'activos' : 'ocultos' }}</strong>
+        <code>filter_categories</code>:
+        <strong>{{ filterCategories() ? 'activos' : 'ocultos' }}</strong>
       </p>
-      <ion-button expand="block" fill="outline" (click)="onRefreshRemoteConfig()">
-        Actualizar Remote Config
+      <p class="section-copy">
+        Origen:
+        <strong>{{ sourceLabel() }}</strong>
+      </p>
+      <ion-note>
+        Escucha en tiempo real: al publicar en Firebase Console el signal
+        <code>filterCategories</code> se actualiza solo.
+      </ion-note>
+      @if (remoteConfigError()) {
+        <ion-note color="danger">{{ remoteConfigError() }}</ion-note>
+      }
+      <ion-button
+        expand="block"
+        fill="outline"
+        [disabled]="refreshingRemoteConfig()"
+        (click)="onRefreshRemoteConfig()"
+      >
+        @if (refreshingRemoteConfig()) {
+          <ion-spinner name="crescent"></ion-spinner>
+        } @else {
+          Forzar actualización
+        }
       </ion-button>
     </section>
 

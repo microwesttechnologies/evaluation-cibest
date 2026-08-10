@@ -10,6 +10,6 @@ export const environment = {
     measurementId: 'G-FCXXG4CD9S',
   },
   remoteConfigKeys: {
-    enableTaskFilters: 'enable_task_filters',
+    filterCategories: 'filter_categories',
   },
 };

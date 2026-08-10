@@ -17,7 +17,7 @@
       <span><i class="dot red"></i> Vencida</span>
     </div>
 
-    @if (enableTaskFilters()) {
+    @if (filterCategories()) {
       <app-task-filter
         [categories]="categories()"
         [selectedCategoryId]="selectedCategoryId()"

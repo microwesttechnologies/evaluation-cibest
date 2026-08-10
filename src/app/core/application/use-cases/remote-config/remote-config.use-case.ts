@@ -11,32 +11,17 @@ export class RemoteConfigUseCase {
     REMOTE_CONFIG_GATEWAY
   );
 
-  readonly enableTaskFilters = this.remoteConfig.enableTaskFilters;
+  /** Feature flag Firebase: filter_categories */
+  readonly filterCategories = this.remoteConfig.filterCategories;
   readonly loaded = this.remoteConfig.loaded;
+  readonly source = this.remoteConfig.source;
+  readonly lastError = this.remoteConfig.lastError;
 
   async init(): Promise<void> {
-    try {
-      await this.remoteConfig.init();
-    } catch (error) {
-      console.warn(
-        '[RemoteConfigUseCase] init falló; se usan valores por defecto',
-        error
-      );
-    }
+    await this.remoteConfig.init();
   }
 
   async refresh(): Promise<void> {
-    try {
-      await this.remoteConfig.refresh();
-    } catch (error) {
-      console.warn(
-        '[RemoteConfigUseCase] refresh falló; se conservan valores previos',
-        error
-      );
-    }
-  }
-
-  setEnableTaskFilters(enabled: boolean): void {
-    this.remoteConfig.setEnableTaskFilters(enabled);
+    await this.remoteConfig.refresh();
   }
 }

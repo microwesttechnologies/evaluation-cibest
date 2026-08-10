@@ -62,7 +62,23 @@ export class ProfilePage {
   readonly user = this.auth.user;
   readonly profile = this.profileUseCase.profile;
   readonly preferences = this.preferencesUseCase.preferences;
-  readonly filtersEnabled = this.remoteConfig.enableTaskFilters;
+  readonly filterCategories = this.remoteConfig.filterCategories;
+  readonly remoteConfigSource = this.remoteConfig.source;
+  readonly remoteConfigError = this.remoteConfig.lastError;
+  readonly refreshingRemoteConfig = signal(false);
+
+  readonly sourceLabel = computed(() => {
+    switch (this.remoteConfigSource()) {
+      case 'remote':
+        return 'Firebase Remote Config';
+      case 'default':
+        return 'default local (aún no remoto)';
+      case 'static':
+        return 'estático';
+      default:
+        return this.remoteConfigSource();
+    }
+  });
 
   readonly accountLabel = computed(() => {
     const data = this.profile();
@@ -168,17 +184,26 @@ export class ProfilePage {
     }
   }
 
-  onToggleFeatureFlag(enabled: boolean): void {
-    this.remoteConfig.setEnableTaskFilters(enabled);
-  }
-
   async onRefreshRemoteConfig(): Promise<void> {
-    await this.remoteConfig.refresh();
-    await this.presentToast(
-      this.filtersEnabled()
-        ? 'Feature flag: filtros activos'
-        : 'Feature flag: filtros ocultos'
-    );
+    if (this.refreshingRemoteConfig()) {
+      return;
+    }
+    this.refreshingRemoteConfig.set(true);
+    try {
+      await this.remoteConfig.refresh();
+      const error = this.remoteConfigError();
+      if (error) {
+        await this.presentToast(`Remote Config: ${error}`, 'danger');
+        return;
+      }
+      await this.presentToast(
+        this.filterCategories()
+          ? `filter_categories=true (${this.sourceLabel()})`
+          : `filter_categories=false (${this.sourceLabel()})`
+      );
+    } finally {
+      this.refreshingRemoteConfig.set(false);
+    }
   }
 
   async onLogout(): Promise<void> {

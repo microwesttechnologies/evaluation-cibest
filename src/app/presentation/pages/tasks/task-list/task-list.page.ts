@@ -69,7 +69,7 @@ export class TaskListPage {
   readonly editingTask = signal<Task | null>(null);
 
   readonly categories = this.categoryUseCase.list;
-  readonly enableTaskFilters = this.remoteConfig.enableTaskFilters;
+  readonly filterCategories = this.remoteConfig.filterCategories;
   readonly preferences = this.preferencesUseCase.preferences;
 
   readonly greetingName = computed(() => {

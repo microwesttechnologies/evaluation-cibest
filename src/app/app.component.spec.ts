@@ -16,11 +16,12 @@ describe('AppComponent', () => {
         {
           provide: RemoteConfigUseCase,
           useValue: {
-            enableTaskFilters: signal(true).asReadonly(),
+            filterCategories: signal(true).asReadonly(),
             loaded: signal(true).asReadonly(),
+            source: signal('remote').asReadonly(),
+            lastError: signal(null).asReadonly(),
             init: () => Promise.resolve(),
             refresh: () => Promise.resolve(),
-            setEnableTaskFilters: () => undefined,
           },
         },
         {
